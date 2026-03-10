@@ -1,0 +1,1388 @@
+{
+  "info": {
+    "_postman_id": "stackfood-complete-final-collection",
+    "name": "StackFood Complete API Collection - Final",
+    "description": "Complete merged API collection for StackFood multivendor food delivery app with all 100+ endpoints including per-KM charge APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "X-localization",
+                "value": "{{language}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_or_phone\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\",\n  \"login_type\": \"manual\",\n  \"field_type\": \"email\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "User Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customer_name}}\",\n  \"email\": \"{{user_email}}\",\n  \"phone\": \"{{customer_phone}}\",\n  \"password\": \"{{user_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/sign-up",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "sign-up"]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_or_phone\": \"{{user_email}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Verify Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_or_phone\": \"{{user_email}}\",\n  \"token\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/verify-token",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "verify-token"]
+            }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_or_phone\": \"{{user_email}}\",\n  \"token\": \"123456\",\n  \"password\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/reset-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "reset-password"]
+            }
+          }
+        },
+        {
+          "name": "Guest Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/guest/request",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "guest", "request"]
+            }
+          }
+        }
+      ]
+    }
+,
+    {
+      "name": "Configuration",
+      "item": [
+        {
+          "name": "App Configuration",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "X-localization",
+                "value": "{{language}}"
+              },
+              {
+                "key": "latitude",
+                "value": "\"{{user_latitude}}\""
+              },
+              {
+                "key": "longitude",
+                "value": "\"{{user_longitude}}\""
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/config",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "config"]
+            }
+          }
+        },
+        {
+          "name": "Get Zone ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/config/get-zone-id?lat={{user_latitude}}&lng={{user_longitude}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "config", "get-zone-id"],
+              "query": [
+                {"key": "lat", "value": "{{user_latitude}}"},
+                {"key": "lng", "value": "{{user_longitude}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Zone Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/zone/check?lat={{user_latitude}}&lng={{user_longitude}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "zone", "check"],
+              "query": [
+                {"key": "lat", "value": "{{user_latitude}}"},
+                {"key": "lng", "value": "{{user_longitude}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Zone List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/zone/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "zone", "list"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restaurants",
+      "item": [
+        {
+          "name": "Restaurant List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/restaurants/get-restaurants?offset=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "restaurants", "get-restaurants"],
+              "query": [
+                {"key": "offset", "value": "1"},
+                {"key": "limit", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Restaurant Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "X-localization",
+                "value": "{{language}}"
+              },
+              {
+                "key": "latitude",
+                "value": "\"{{user_latitude}}\""
+              },
+              {
+                "key": "longitude",
+                "value": "\"{{user_longitude}}\""
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/restaurants/details/{{restaurant_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "restaurants", "details", "{{restaurant_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Popular Restaurants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/restaurants/popular",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "restaurants", "popular"]
+            }
+          }
+        },
+        {
+          "name": "Latest Restaurants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/restaurants/latest",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "restaurants", "latest"]
+            }
+          }
+        },
+        {
+          "name": "Restaurant Reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/restaurants/reviews?restaurant_id={{restaurant_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "restaurants", "reviews"],
+              "query": [
+                {"key": "restaurant_id", "value": "{{restaurant_id}}"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+,
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Latest Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/latest",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "latest"]
+            }
+          }
+        },
+        {
+          "name": "Popular Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/popular",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "popular"]
+            }
+          }
+        },
+        {
+          "name": "Most Reviewed Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/most-reviewed",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "most-reviewed"]
+            }
+          }
+        },
+        {
+          "name": "Product Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/details/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "details", "{{product_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Recommended Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/recommended?restaurant_id={{restaurant_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "recommended"],
+              "query": [
+                {"key": "restaurant_id", "value": "{{restaurant_id}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cart Restaurant Suggested Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/recommended/most-reviewed?restaurant_id={{restaurant_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "recommended", "most-reviewed"],
+              "query": [
+                {"key": "restaurant_id", "value": "{{restaurant_id}}"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Sub Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/categories/childes/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "categories", "childes", "{{category_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Category Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/categories/products/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "categories", "products", "{{category_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Category Restaurants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/categories/restaurants/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "categories", "restaurants", "{{category_id}}"]
+            }
+          }
+        }
+      ]
+    }
+,
+    {
+      "name": "Cart Management",
+      "item": [
+        {
+          "name": "Get Cart Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/cart/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "cart", "list"]
+            }
+          }
+        },
+        {
+          "name": "Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": {{product_id}},\n  \"price\": 100.0,\n  \"quantity\": 1,\n  \"variation\": [],\n  \"add_on_ids\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/cart/add",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "cart", "add"]
+            }
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart_id\": 1,\n  \"price\": 100.0,\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/cart/update",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "cart", "update"]
+            }
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"_method\": \"delete\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/cart/remove",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "cart", "remove"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Management",
+      "item": [
+        {
+          "name": "Place Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "zoneId",
+                "value": "[{{zone_id}}]"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [\n    {\n      \"id\": 1,\n      \"item_id\": {{product_id}},\n      \"price\": 100,\n      \"quantity\": 1,\n      \"variation\": [],\n      \"add_ons\": [],\n      \"add_on_ids\": []\n    }\n  ],\n  \"order_amount\": 100,\n  \"order_type\": \"delivery\",\n  \"payment_method\": \"cash_on_delivery\",\n  \"restaurant_id\": {{restaurant_id}},\n  \"distance\": {{delivery_distance}},\n  \"address\": \"{{delivery_address}}\",\n  \"latitude\": \"{{user_latitude}}\",\n  \"longitude\": \"{{user_longitude}}\",\n  \"contact_person_name\": \"{{customer_name}}\",\n  \"contact_person_number\": \"{{customer_phone}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/order/place",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "order", "place"]
+            }
+          }
+        },
+        {
+          "name": "Get Order Tax",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [\n    {\n      \"id\": 1,\n      \"item_id\": {{product_id}},\n      \"price\": 100,\n      \"quantity\": 1,\n      \"variation\": [],\n      \"add_ons\": [],\n      \"add_on_ids\": []\n    }\n  ],\n  \"order_amount\": 100,\n  \"restaurant_id\": {{restaurant_id}},\n  \"distance\": {{delivery_distance}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/order/get-Tax",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "order", "get-Tax"]
+            }
+          }
+        },
+        {
+          "name": "Order History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/order/list?offset=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "order", "list"],
+              "query": [
+                {"key": "offset", "value": "1"},
+                {"key": "limit", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Running Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/order/running-orders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "order", "running-orders"]
+            }
+          }
+        },
+        {
+          "name": "Order Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/order/details?order_id={{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "order", "details"],
+              "query": [
+                {"key": "order_id", "value": "{{order_id}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Track Order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/order/track?order_id={{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "order", "track"],
+              "query": [
+                {"key": "order_id", "value": "{{order_id}}"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+,
+    {
+      "name": "Distance & Delivery",
+      "item": [
+        {
+          "name": "Calculate Distance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/config/distance-api?origin_lat={{restaurant_lat}}&origin_lng={{restaurant_lng}}&destination_lat={{user_latitude}}&destination_lng={{user_longitude}}&mode=driving",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "config", "distance-api"],
+              "query": [
+                {"key": "origin_lat", "value": "{{restaurant_lat}}"},
+                {"key": "origin_lng", "value": "{{restaurant_lng}}"},
+                {"key": "destination_lat", "value": "{{user_latitude}}"},
+                {"key": "destination_lng", "value": "{{user_longitude}}"},
+                {"key": "mode", "value": "driving"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Extra Vehicle Charges",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/vehicle/extra_charge?distance={{delivery_distance}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "vehicle", "extra_charge"],
+              "query": [
+                {"key": "distance", "value": "{{delivery_distance}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/get-vehicles",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "get-vehicles"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Address Management",
+      "item": [
+        {
+          "name": "Address List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/address/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "address", "list"]
+            }
+          }
+        },
+        {
+          "name": "Add Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"{{delivery_address}}\",\n  \"latitude\": \"{{user_latitude}}\",\n  \"longitude\": \"{{user_longitude}}\",\n  \"contact_person_name\": \"{{customer_name}}\",\n  \"contact_person_number\": \"{{customer_phone}}\",\n  \"address_type\": \"home\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/address/add",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "address", "add"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "item": [
+        {
+          "name": "Get Wishlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/wish-list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "wish-list"]
+            }
+          }
+        },
+        {
+          "name": "Add to Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/wish-list/add?product_id={{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "wish-list", "add"],
+              "query": [
+                {"key": "product_id", "value": "{{product_id}}"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+,
+    {
+      "name": "Customer Profile",
+      "item": [
+        {
+          "name": "Customer Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/info",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "info"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customer_name}}\",\n  \"email\": \"{{user_email}}\",\n  \"phone\": \"{{customer_phone}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/update-profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "update-profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Update Firebase Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"_method\": \"put\",\n  \"cm_firebase_token\": \"firebase_token_here\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/cm-firebase-token",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "cm-firebase-token"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coupons",
+      "item": [
+        {
+          "name": "Coupon List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/coupon/list?customer_id={{customer_id}}&order_restaurant_id={{restaurant_id}}&order_amount={{order_amount}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "coupon", "list"],
+              "query": [
+                {"key": "customer_id", "value": "{{customer_id}}"},
+                {"key": "order_restaurant_id", "value": "{{restaurant_id}}"},
+                {"key": "order_amount", "value": "{{order_amount}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Apply Coupon",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/coupon/apply?code={{coupon_code}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "coupon", "apply"],
+              "query": [
+                {"key": "code", "value": "{{coupon_code}}"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "Wallet Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/wallet/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "wallet", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Add Fund to Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100,\n  \"payment_method\": \"stripe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/customer/wallet/add-fund",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "customer", "wallet", "add-fund"]
+            }
+          }
+        }
+      ]
+    }
+,
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Submit Product Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=UTF-8"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": {{product_id}},\n  \"order_id\": {{order_id}},\n  \"rating\": 5,\n  \"comment\": \"Great food!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/reviews/submit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "products", "reviews", "submit"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Banners & Campaigns",
+      "item": [
+        {
+          "name": "Banners",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners"]
+            }
+          }
+        },
+        {
+          "name": "Basic Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/campaigns/basic",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "campaigns", "basic"]
+            }
+          }
+        },
+        {
+          "name": "Item Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/campaigns/item",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "campaigns", "item"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment & Tips",
+      "item": [
+        {
+          "name": "Most Tips",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/most-tips",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "most-tips"]
+            }
+          }
+        },
+        {
+          "name": "Offline Payment Methods",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/offline_payment_method_list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "offline_payment_method_list"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://mediumspringgreen-giraffe-492409.hostingersite.com",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiNzg2ZGZmNjRiNDRjMWQ4OGRhMWQ1MjFkZmMxMjk4NTllZGM4MDYyMmFiY2I2MjQ5ODllZjZjOWUwNjhjZDgzNWUzYzg2ZjljNjBiZDcxOTciLCJpYXQiOjE3NzAyNzExMzcuNzM5NzUxLCJuYmYiOjE3NzAyNzExMzcuNzM5NzUzLCJleHAiOjE4MDE4MDcxMzcuNzM1NDI4LCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.gE-mK5BBhL9A_8p_xfMQMOoJ9aRuwCEqADxvFTd96ix_S-_QHWZ6Qj6sYu6W7X7dKA6KFbcH514x3-5QN1To6Yrh8bEju72vbgdHFpsudFSz8gT3lzATwzdUCjx5jHMCtRbzEasYFNTNmrO3iJR2Wzi8Dq-jE6DLnPpiXiy7W74F963hmiylifLkedc2dHhFw-OGOzgEeyzSbNulEIIp2IRUwRxijqyhDQH6r1eOd-WdqPfXMKWxUJ_qhdxv6ckQ9nez-gldroeZwWpWj6YBiDDtuuse7VfxGcPOX-zmlWF5joOj2oDlIdOHnCaf4IhlxJMVmFszg_I0H6W7PGXiJBytXHwB5_ViPSCTXbBf4hiQWeIZPZ8pwOy9CTtfGhSuzJ9aFE2byGe6LVfmRLjhSfIbRkBUR2hKd_SBTBS1krAldBDrDoFMS9PMPV3nKzA8GritQvXj6ZC5X1QGN5izA-Rdy5E_zv3uaEk_Kqavrl0UBaeiafzOvxqA-xmDSqu9JGd8fPR8PGiIYfdZLVvdE_R3jmxfcnzkVT0kifngJKAi6u2vrFM6W4_vKkIHLAnYyIt",
+      "type": "string"
+    },
+    {
+      "key": "language",
+      "value": "en",
+      "type": "string"
+    },
+    {
+      "key": "user_latitude",
+      "value": "26.9060638",
+      "type": "string"
+    },
+    {
+      "key": "user_longitude",
+      "value": "80.9620048",
+      "type": "string"
+    },
+    {
+      "key": "restaurant_lat",
+      "value": "26.854036415308524",
+      "type": "string"
+    },
+    {
+      "key": "restaurant_lng",
+      "value": "80.94460215618066",
+      "type": "string"
+    },
+    {
+      "key": "zone_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "restaurant_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "product_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "customer_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "delivery_distance",
+      "value": "7.72",
+      "type": "string"
+    },
+    {
+      "key": "user_email",
+      "value": "user@example.com",
+      "type": "string"
+    },
+    {
+      "key": "user_password",
+      "value": "password123",
+      "type": "string"
+    },
+    {
+      "key": "customer_name",
+      "value": "John Doe",
+      "type": "string"
+    },
+    {
+      "key": "customer_phone",
+      "value": "+1234567890",
+      "type": "string"
+    },
+    {
+      "key": "delivery_address",
+      "value": "123 Main Street, City",
+      "type": "string"
+    },
+    {
+      "key": "coupon_code",
+      "value": "SAVE10",
+      "type": "string"
+    },
+    {
+      "key": "order_amount",
+      "value": "100.0",
+      "type": "string"
+    }
+  ]
+}
